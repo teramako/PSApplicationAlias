@@ -20,7 +20,14 @@ Please remove them first in your `$PROFILE` before defining your own alias.
 
 ```powershell
 # Remove built-in alias (AllScope) before redefining
-Remove-Item Alias:ls
+Remove-Item Alias:ls, Alias:cat
 
+Set-ApplicationAlias cat D:\Program\Git\usr\bin\cat.exe
+
+# If the command is a path that contains spaces, set it in the format `& "Command Name" ...`.
 Set-ApplicationAlias ls '& "C:\Program Files\coreutils\bin\ls.exe" --color -F'
 ```
+
+## Supported PowerShell version
+
+- PowerShell >= 5.1
