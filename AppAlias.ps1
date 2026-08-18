@@ -101,7 +101,7 @@ function Set-ApplicationAlias {
     $alreadyExistsAlias = Get-Alias $Name -ErrorAction SilentlyContinue
     if ($alreadyExistsAlias) {
         if ($Force -or $PSCmdlet.ShouldContinue(($alreadyExistsAlias | Format-Table DisplayName,Description -HideTableHeaders | Out-String), "Overwrite")) {
-            Remove-Item -Force "Alias:${Name}" -Verbose
+            Remove-Item -Force "Alias:${Name}"
         } else {
             return
         }
